@@ -4,6 +4,8 @@ Film looks for your photos, in the browser. Pick one of ten Fujifilm-inspired fi
 it, crop, add a Polaroid frame, build a collage and export. Everything runs on your device: photos are decoded, edited
 and exported in the browser and are never uploaded.
 
+**Use it at https://amogh-21.github.io/Emulsion/**
+
 Emulsion is a port of [Photochrome](https://github.com/alexanderawerin/photochrome) by Alexander Awerin.
 
 ## Run it locally

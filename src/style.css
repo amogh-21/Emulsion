@@ -17,6 +17,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
 [hidden] { display: none !important; }
 .muted { color: var(--muted); }
 .small { font-size: 11px; }
+#help-dialog a { color: var(--text); }
 .grow { flex: 1; }
 
 #app { display: flex; flex-direction: column; height: 100dvh; }
