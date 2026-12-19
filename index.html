@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Fujifilm- and Leica-inspired film looks for your photos. Everything runs in your browser." />
+  <link rel="icon" href="./icon.png" />
+  <title>Emulsion</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="leading">
+        <span class="brand">Emulsion</span>
+        <button id="add" title="Add photos">+ Add photos</button>
+        <button id="polaroid" class="segment" aria-pressed="false" title="Add a Polaroid frame">▢ Polaroid</button>
+        <input id="caption" type="text" maxlength="60" placeholder="Write on the frame" aria-label="Frame caption" />
+      </div>
+      <nav class="modes" aria-label="Mode">
+        <button data-mode="films" class="mode">Films</button>
+        <button data-mode="crop" class="mode">Crop</button>
+        <button data-mode="advanced" class="mode">Advanced</button>
+        <button data-mode="collage" class="mode">Collage</button>
+      </nav>
+      <div class="trailing">
+        <button id="upload" class="primary">Upload photos</button>
+        <button id="crop-cancel" class="ghost">Cancel</button>
+        <button id="crop-done" class="primary">Done</button>
+        <button id="apply-all" class="secondary">Apply to all</button>
+        <button id="export-all" class="secondary">Export all</button>
+        <button id="export" class="primary" title="Export processed image (Ctrl+S)">Export</button>
+        <button id="export-collage" class="primary" title="Export collage as JPEG (Ctrl+S)">Export collage</button>
+        <button id="help" class="round" title="Help" aria-label="Help">?</button>
+      </div>
+    </header>
+    <div id="banner" class="banner" hidden><span></span><button class="ghost">Dismiss</button></div>
+
+    <div class="workspace">
+    <main id="stage" class="stage">
+      <div id="photo" class="photo">
+        <canvas id="preview" aria-label="Photo preview"></canvas>
+        <div id="crop-frame" class="crop-frame" hidden>
+          <i class="grid"></i>
+          <b data-corner="tl"></b><b data-corner="tr"></b><b data-corner="bl"></b><b data-corner="br"></b>
+        </div>
+        <span id="applied" class="chip"></span>
+        <span id="processing" class="chip muted" hidden>Processing…</span>
+        <button id="compare" class="chip-button" title="Hold to compare with original (Space)">◫ Original</button>
+      </div>
+      <button id="prev" class="round arrow left" aria-label="Previous image">‹</button>
+      <button id="next" class="round arrow right" aria-label="Next image">›</button>
+      <div id="status" class="status" hidden></div>
+      <div id="drop" class="drop" hidden>Drop photos to load them</div>
+    </main>
+    <aside id="adjust" class="sidebar" aria-label="Adjustments" hidden>
+      <div class="sidebar-head">
+        <div class="names"><strong>Adjust</strong><span id="adjust-profile" class="muted small"></span></div>
+        <button id="adjust-reset" class="ghost" title="Clear all adjustments for this photo">Reset all</button>
+      </div>
+      <p id="adjust-hint" class="muted small hint" hidden>Upload your own photos to adjust them.</p>
+      <div id="adjust-controls"></div>
+    </aside>
+    </div>
+
+    <footer class="dock">
+      <section id="dock-films" class="strip" aria-label="Films"></section>
+
+      <section id="dock-crop" class="crop-panel" hidden>
+        <div class="row">
+          <div id="ratios" class="segments"></div>
+          <span class="grow"></span>
+          <button id="rotate" title="Rotate clockwise (R)">⟳ Rotate</button>
+          <button id="flip" title="Flip horizontally (F)">⇋ Flip</button>
+        </div>
+        <div class="row sliders">
+          <label>Angle <input id="angle" type="range" min="-45" max="45" step="0.1" /> <output id="angle-value">0.0°</output>
+            <button id="angle-reset" class="ghost">Reset</button></label>
+          <label>Zoom <input id="zoom" type="range" min="1" max="3" step="0.01" /> <output id="zoom-value">1.00×</output></label>
+        </div>
+      </section>
+
+      <section id="dock-advanced" class="advanced" hidden>
+        <div class="row">
+          <div class="names"><strong id="adv-film"></strong><span id="adv-recipe" class="muted"></span></div>
+          <div class="modes small">
+            <button data-tab="recipes" class="mode">Recipes</button>
+            <button data-tab="manual" class="mode">Manual</button>
+          </div>
+          <span class="grow"></span>
+          <button id="adv-cancel" class="ghost">Cancel</button>
+          <button id="adv-apply" class="primary">Apply</button>
+        </div>
+        <div id="adv-recipes" class="strip"></div>
+        <div id="adv-manual" class="manual" hidden></div>
+      </section>
+      <section id="dock-collage" class="collage-panel" hidden>
+        <div class="row">
+          <div id="collage-formats" class="segments"></div>
+          <span class="spacer"></span>
+          <div id="collage-styles" class="segments"></div>
+          <span class="grow"></span>
+          <label class="inline">Spacing <input id="collage-spacing" type="range" min="0" max="2" step="0.01" />
+            <output id="collage-spacing-value">100%</output></label>
+          <button id="collage-shuffle" title="Shuffle photos between cells">⇄ Shuffle</button>
+        </div>
+        <div class="row">
+          <button id="caption-add" title="Add text to the collage">T Add text</button>
+          <input id="caption-text" type="text" maxlength="120" placeholder="Select or add text" aria-label="Caption text" />
+          <select id="caption-font" aria-label="Font" title="Font"></select>
+          <label class="inline">Size <input id="caption-size" type="range" min="12" max="240" step="1" />
+            <output id="caption-size-value"></output></label>
+          <div id="caption-colors" class="swatches"></div>
+          <button id="caption-remove" class="ghost" title="Remove the selected text (Delete)">Remove</button>
+        </div>
+        <div id="collage-layouts" class="strip"></div>
+      </section>
+    </footer>
+  </div>
+
+  <dialog id="help-dialog">
+    <h2>Emulsion</h2>
+    <p class="muted">Fujifilm- and Leica-inspired film looks. Your photos never leave this browser.</p>
+    <table>
+      <tr><td>R / Shift+R</td><td>Rotate clockwise / counter-clockwise</td></tr>
+      <tr><td>C</td><td>Open crop mode</td></tr>
+      <tr><td>F</td><td>Flip horizontally</td></tr>
+      <tr><td>T or P</td><td>Open/close Advanced settings</td></tr>
+      <tr><td>Space (hold)</td><td>Compare with Original</td></tr>
+      <tr><td>Enter / Esc</td><td>Apply / cancel the crop or Advanced draft</td></tr>
+      <tr><td>⌘/Ctrl+S</td><td>Export (the collage, in Collage mode)</td></tr>
+      <tr><td>Delete / Esc</td><td>Collage: remove / deselect the selected text</td></tr>
+      <tr><td>← / →</td><td>Previous / next photo</td></tr>
+    </table>
+    <p class="muted small">A port of Photochrome by Alexander Awerin. GPL-3.0. Not affiliated with FUJIFILM or Leica.
+      Demo photos by Alexander Awerin (Unsplash).</p>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <div id="picker" class="picker" hidden>
+    <div class="row"><span class="muted">Choose a photo for this cell</span><span class="grow"></span>
+      <button id="picker-reset" class="ghost" title="Center the photo and remove zoom">Reset position</button></div>
+    <div id="picker-grid" class="picker-grid"></div>
+    <p class="muted small">Drag a photo to move it, scroll to zoom</p>
+  </div>
+
+  <dialog id="progress-dialog">
+    <h2 id="progress-title">Exporting…</h2>
+    <progress id="progress-bar" max="1" value="0"></progress>
+    <p id="progress-text" class="muted"></p>
+    <button id="progress-cancel" class="ghost">Cancel</button>
+  </dialog>
+
+  <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden />
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

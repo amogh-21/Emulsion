@@ -1,0 +1,50 @@
+{
+  "id": "neopan",
+  "name": "Neopan",
+  "lutImage": "lut/neopan.png",
+  "curve": {
+    "points": [
+      [
+        0,
+        5
+      ],
+      [
+        32,
+        30
+      ],
+      [
+        64,
+        62
+      ],
+      [
+        128,
+        132
+      ],
+      [
+        192,
+        200
+      ],
+      [
+        224,
+        232
+      ],
+      [
+        255,
+        255
+      ]
+    ]
+  },
+  "colorBalance": {
+    "shadows": {
+      "r": 0,
+      "g": 0,
+      "b": 0
+    },
+    "highlights": {
+      "r": 0,
+      "g": 0,
+      "b": 0
+    }
+  },
+  "saturation": -1
+}

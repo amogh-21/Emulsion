@@ -1,0 +1,1951 @@
+[
+ {
+  "id": "base-provia",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-velvia",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-astia",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-pro-400h",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-superia",
+  "filmSimulation": "superia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-acros",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-neopan",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-eterna",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-classic-chrome",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "base-classic-neg",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto"
+  }
+ },
+ {
+  "id": "provia-portrait",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 0,
+   "sharpness": -2,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "portra-vibes",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 1,
+   "sharpness": 0,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto",
+   "wbShiftRed": 3,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "provia-vivid",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 2,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "provia-slide",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 3,
+   "sharpness": -1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "fluorescent",
+   "wbShiftRed": -1,
+   "wbShiftBlue": -8
+  }
+ },
+ {
+  "id": "provia-daylight",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": -3,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "provia-vibrant",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 2,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "daylight",
+   "wbShiftRed": -3,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "provia-film",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 1,
+   "sharpness": -1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalanceKelvin": 5600,
+   "wbShiftRed": -3,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "provia-afternoon",
+  "filmSimulation": "provia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": 0,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "vivid-sunset",
+  "filmSimulation": "velvia",
+  "settings": {
+   "highlight": 1,
+   "shadow": -1,
+   "color": 2,
+   "sharpness": 2,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": 3,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "warm-summer",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 4,
+   "wbShiftBlue": -4
+  }
+ },
+ {
+  "id": "velvia-sunset",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 5,
+   "wbShiftBlue": -4
+  }
+ },
+ {
+  "id": "velvia-nature",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -2,
+   "shadow": 0,
+   "color": 3,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 2
+  }
+ },
+ {
+  "id": "golden-hour",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 2,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 6,
+   "wbShiftBlue": -5
+  }
+ },
+ {
+  "id": "velvia-vibrant",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -2,
+   "shadow": 2,
+   "color": 3,
+   "sharpness": 1,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "velvia-landscape",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 2,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "velvia-vivid-chrome",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": 0,
+   "color": 2,
+   "sharpness": -2,
+   "clarity": 3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "velvia-vivid",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 4,
+   "sharpness": 1,
+   "clarity": 3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "auto",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "velvia-dramatic",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": -1,
+   "color": 4,
+   "sharpness": 0,
+   "clarity": 4,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "velvia-soft",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 0,
+   "color": -1,
+   "sharpness": -1,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "velvia-cool",
+  "filmSimulation": "velvia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 2,
+   "sharpness": -1,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "whiteBalance": "cloudy",
+   "wbShiftRed": -2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "astia-portrait",
+  "filmSimulation": "astia",
+  "settings": {
+   "highlight": -1,
+   "shadow": 0,
+   "color": 1,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "astia-soft-daylight",
+  "filmSimulation": "astia",
+  "settings": {
+   "highlight": 0,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "astia-natural",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "astia-warm",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": 2,
+   "color": 1,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 4,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "astia-studio",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": 0,
+   "color": 1,
+   "sharpness": 1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "astia-cinestill",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -2,
+   "shadow": 0,
+   "color": 2,
+   "sharpness": -2,
+   "clarity": -4,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "fluorescent",
+   "wbShiftRed": -2,
+   "wbShiftBlue": 4
+  }
+ },
+ {
+  "id": "astia-everyday",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 1,
+   "shadow": 1,
+   "color": -1,
+   "sharpness": -1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "auto",
+   "wbShiftRed": -1,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "astia-light",
+  "filmSimulation": "astia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "pro400h-portrait",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "highlight": -1,
+   "shadow": 1,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "pro400h-overexposed",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "highlight": -2,
+   "shadow": 2,
+   "color": -1,
+   "sharpness": 0,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "wbShiftRed": 1,
+   "wbShiftBlue": 2
+  }
+ },
+ {
+  "id": "pro400h-wedding",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "highlight": -1,
+   "shadow": 0,
+   "color": 1,
+   "sharpness": 1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": 1,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "pro400h-summer",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 1,
+   "sharpness": -1,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "pro400h-cinematic",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": 2,
+   "color": 0,
+   "sharpness": -2,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalanceKelvin": 5200,
+   "wbShiftRed": 0,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "pro400h-pastel",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -2,
+   "shadow": 0,
+   "color": -1,
+   "sharpness": -2,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "pro400h-skin",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 2,
+   "color": 1,
+   "sharpness": -1,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "pro400h-cool",
+  "filmSimulation": "pro-400h",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalanceKelvin": 5000,
+   "wbShiftRed": -1,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "superia-400",
+  "filmSimulation": "superia",
+  "settings": {
+   "highlight": 0,
+   "shadow": 0,
+   "color": 2,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": 0,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "superia-summer",
+  "filmSimulation": "superia",
+  "settings": {
+   "highlight": -1,
+   "shadow": 1,
+   "color": 3,
+   "sharpness": 1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "superia-nostalgic",
+  "filmSimulation": "superia",
+  "settings": {
+   "highlight": -2,
+   "shadow": 0,
+   "color": 1,
+   "sharpness": 0,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": 1,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "superia-vintage",
+  "filmSimulation": "superia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": 2,
+   "color": -1,
+   "sharpness": 0,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": 2
+  }
+ },
+ {
+  "id": "superia-daylight",
+  "filmSimulation": "superia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 0,
+   "color": 1,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "superia-portrait",
+  "filmSimulation": "superia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 1,
+   "sharpness": -1,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 1,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "superia-travel",
+  "filmSimulation": "superia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "superia-grain",
+  "filmSimulation": "superia",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "color": 1,
+   "sharpness": -1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "acros-standard",
+  "filmSimulation": "acros",
+  "settings": {
+   "highlight": 0,
+   "shadow": 0,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small"
+  }
+ },
+ {
+  "id": "acros-high-contrast",
+  "filmSimulation": "acros",
+  "settings": {
+   "highlight": 2,
+   "shadow": -2,
+   "sharpness": 2,
+   "clarity": 3,
+   "grainEffect": "off",
+   "grainSize": "large"
+  }
+ },
+ {
+  "id": "acros-soft",
+  "filmSimulation": "acros",
+  "settings": {
+   "highlight": -1,
+   "shadow": 1,
+   "sharpness": 0,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "small"
+  }
+ },
+ {
+  "id": "acros-yellow",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "sharpness": 1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 3,
+   "wbShiftBlue": -4
+  }
+ },
+ {
+  "id": "acros-red",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 0,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 6,
+   "wbShiftBlue": -6
+  }
+ },
+ {
+  "id": "acros-moody",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": 3,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "acros-natural",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "sharpness": -1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-400",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 1,
+   "sharpness": 1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-1600",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": 2,
+   "sharpness": 2,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-contrast",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -2,
+   "shadow": -1,
+   "sharpness": 2,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-documentary",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": 1,
+   "sharpness": 0,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-fine-art",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": -1,
+   "sharpness": -1,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-portrait",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": 0,
+   "sharpness": -2,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-street",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": 2,
+   "sharpness": 0,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "neopan-classic",
+  "filmSimulation": "neopan",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": 0,
+   "sharpness": 0,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "eterna-cinema",
+  "filmSimulation": "eterna",
+  "settings": {
+   "highlight": -1,
+   "shadow": 0,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "eterna-bleach-bypass",
+  "filmSimulation": "eterna",
+  "settings": {
+   "highlight": 1,
+   "shadow": -1,
+   "color": -2,
+   "sharpness": 1,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "wbShiftRed": -1,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "eterna-teal-orange",
+  "filmSimulation": "eterna",
+  "settings": {
+   "highlight": 0,
+   "shadow": 1,
+   "color": 1,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": 3,
+   "wbShiftBlue": 2
+  }
+ },
+ {
+  "id": "eterna-muted",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 2,
+   "shadow": 2,
+   "color": -2,
+   "sharpness": 0,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "eterna-night",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 1,
+   "shadow": 3,
+   "color": -1,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": -2,
+   "wbShiftBlue": 3
+  }
+ },
+ {
+  "id": "eterna-summer",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 2,
+   "shadow": 0,
+   "color": 4,
+   "sharpness": -1,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 3,
+   "wbShiftBlue": -7
+  }
+ },
+ {
+  "id": "eterna-timeless",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": -1,
+   "color": 3,
+   "sharpness": 0,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "auto",
+   "wbShiftRed": 4,
+   "wbShiftBlue": -5
+  }
+ },
+ {
+  "id": "moody-chrome",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "highlight": -2,
+   "shadow": 2,
+   "color": -1,
+   "sharpness": 0,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "weak",
+   "wbShiftRed": -1,
+   "wbShiftBlue": 2
+  }
+ },
+ {
+  "id": "cinematic-teal",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": 0,
+   "color": -1,
+   "sharpness": 1,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "whiteBalance": "auto",
+   "wbShiftRed": -2,
+   "wbShiftBlue": 4
+  }
+ },
+ {
+  "id": "classic-chrome-warm",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 4,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "classic-chrome-faded",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 2,
+   "shadow": 2,
+   "color": -1,
+   "sharpness": -1,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 1,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "classic-chrome-cool",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": 0,
+   "color": -1,
+   "sharpness": 0,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": -2,
+   "wbShiftBlue": 3
+  }
+ },
+ {
+  "id": "street-classic",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": -1,
+   "color": -1,
+   "sharpness": 2,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "rainy-day",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": 1,
+   "color": -2,
+   "sharpness": 0,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": -2,
+   "wbShiftBlue": 3
+  }
+ },
+ {
+  "id": "classic-chrome-street",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 2,
+   "color": -1,
+   "sharpness": 2,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": -1,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "classic-chrome-vintage",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 1,
+   "shadow": 1,
+   "color": -2,
+   "sharpness": -1,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 3,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "classic-color",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 0,
+   "shadow": -2,
+   "color": 3,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalanceKelvin": 5300,
+   "wbShiftRed": 0,
+   "wbShiftBlue": -6
+  }
+ },
+ {
+  "id": "kodak-emulsion",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": -2,
+   "color": 3,
+   "sharpness": -2,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "shade",
+   "wbShiftRed": -2,
+   "wbShiftBlue": 2
+  }
+ },
+ {
+  "id": "kodak-portra-800",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": 0,
+   "color": 3,
+   "sharpness": -2,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "whiteBalanceKelvin": 6600,
+   "wbShiftRed": -1,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "chrome-portrait",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -2,
+   "shadow": -1,
+   "color": 2,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -4
+  }
+ },
+ {
+  "id": "chrome-natural",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 1,
+   "sharpness": -1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "whiteBalance": "daylight",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "chrome-everyday",
+  "filmSimulation": "classic-chrome",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "maple-letter",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 3,
+   "sharpness": 1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "auto",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "classic-neg-muted",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": -2,
+   "color": -2,
+   "sharpness": -2,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 3,
+   "wbShiftBlue": -5
+  }
+ },
+ {
+  "id": "classic-neg-soft",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": 2,
+   "color": 1,
+   "sharpness": -3,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "classic-neg-street",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 0,
+   "sharpness": 1,
+   "clarity": 2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "faded-memories",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 2,
+   "shadow": 2,
+   "color": -2,
+   "sharpness": -1,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": 1
+  }
+ },
+ {
+  "id": "classic-neg-warm",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 0,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 5,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "classic-neg-vibrant",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -1,
+   "shadow": 1,
+   "color": 2,
+   "sharpness": 1,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "classic-amber",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": 2,
+   "color": 4,
+   "sharpness": -2,
+   "clarity": -3,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -6
+  }
+ },
+ {
+  "id": "retro-fujicolor",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": -2,
+   "color": -1,
+   "sharpness": -2,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": -1,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "classic-neg-everyday",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -2,
+   "shadow": -2,
+   "color": 2,
+   "sharpness": -2,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "classic-neg-portrait",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": -2,
+   "shadow": 0,
+   "color": 1,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "off",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "classic-neg-cinema",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": -1,
+   "color": 2,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "weak",
+   "whiteBalance": "auto",
+   "wbShiftRed": 0,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "reggies-superia",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -2,
+   "shadow": -1,
+   "color": 1,
+   "sharpness": -2,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": 1,
+   "wbShiftBlue": -3
+  }
+ },
+ {
+  "id": "fujicolor-superia-100",
+  "filmSimulation": "classic-neg",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": -1,
+   "shadow": -2,
+   "color": 1,
+   "sharpness": -2,
+   "clarity": -2,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 0,
+   "wbShiftBlue": -1
+  }
+ },
+ {
+  "id": "eterna-warm-neg",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 1,
+   "shadow": 2,
+   "color": 4,
+   "sharpness": -1,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "small",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 6,
+   "wbShiftBlue": -7
+  }
+ },
+ {
+  "id": "eterna-grain",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR200",
+   "highlight": 0,
+   "shadow": -1,
+   "color": 2,
+   "sharpness": -1,
+   "clarity": -1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "colorChromeEffect": "weak",
+   "colorChromeFXBlue": "off",
+   "wbShiftRed": 2,
+   "wbShiftBlue": -2
+  }
+ },
+ {
+  "id": "acros-film-grain",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR100",
+   "highlight": 4,
+   "shadow": 2,
+   "sharpness": -4,
+   "clarity": 5,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "acros-kodak-tmax",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": 1,
+   "shadow": 3,
+   "sharpness": 2,
+   "clarity": 1,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 4,
+   "wbShiftBlue": 7
+  }
+ },
+ {
+  "id": "acros-street-grain",
+  "filmSimulation": "acros",
+  "settings": {
+   "dynamicRange": "DR400",
+   "highlight": -1,
+   "shadow": 2,
+   "sharpness": 0,
+   "clarity": 0,
+   "grainEffect": "off",
+   "grainSize": "large",
+   "wbShiftRed": 0,
+   "wbShiftBlue": 0
+  }
+ },
+ {
+  "id": "manual-kelvin",
+  "filmSimulation": "provia",
+  "settings": {
+   "whiteBalanceKelvin": 3200,
+   "highlight": 3,
+   "shadow": -2,
+   "color": 4,
+   "clarity": -5,
+   "sharpness": 4,
+   "grainEffect": "off"
+  }
+ },
+ {
+  "id": "manual-chrome",
+  "filmSimulation": "eterna",
+  "settings": {
+   "dynamicRange": "DR400",
+   "whiteBalance": "tungsten",
+   "colorChromeEffect": "strong",
+   "colorChromeFXBlue": "strong",
+   "wbShiftRed": 9,
+   "wbShiftBlue": -9,
+   "grainEffect": "off"
+  }
+ }
+]
