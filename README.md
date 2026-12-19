@@ -6,8 +6,6 @@ and exported in the browser and are never uploaded.
 
 **Use it at https://amogh-21.github.io/Emulsion/**
 
-Emulsion is a port of [Photochrome](https://github.com/alexanderawerin/photochrome) by Alexander Awerin.
-
 ## Run it locally
 
 Requires Node 20 or newer. In this folder, run:
@@ -117,6 +115,8 @@ test/
   session.test.ts  the editing rules: adjustments kept across films, mist kept across recipes
   fixtures/        gradient.png (the film tests' input) and parity-cases.json (the film and recipe cases)
 ```
+
+Emulsion is a port of [Photochrome](https://github.com/alexanderawerin/photochrome) by Alexander Awerin.
 
 ## License
 
