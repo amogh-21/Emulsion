@@ -120,17 +120,30 @@ function draw(): void {
   layoutPhoto();
 }
 
-/** Fit the photo in the stage, then place the crop frame. */
+let stageAxis: 'horizontal' | 'vertical' | null = null;
+
+/** Fit the photo in the stage, then place the crop frame. A collage scroll fits one frame and scrolls along the rest. */
 function layoutPhoto(): void {
   $('photo').classList.toggle('collage-mode', mode === 'collage');
   const stage = $('stage'), box = $('photo'), target = $<HTMLCanvasElement>('preview');
+  const axis = mode === 'collage' ? collageUi.scrollAxis() : null;
+  if (axis !== stageAxis) {
+    stageAxis = axis;
+    stage.classList.toggle('scrolling', !!axis);
+    if (axis) stage.dataset.axis = axis; else delete stage.dataset.axis;
+    stage.scrollLeft = stage.scrollTop = 0;
+  }
   const margin = 16;
   const sw = stage.clientWidth - margin * 2 - (session && session.photos.length > 1 && mode !== 'collage' ? 96 : 0);
   const sh = stage.clientHeight - margin * 2;
-  const scale = Math.min(sw / target.width, sh / target.height);
+  const n = axis ? collageUi.frames() : 1;
+  const fit = [target.width / (axis === 'horizontal' ? n : 1), target.height / (axis === 'vertical' ? n : 1)];
+  const scale = Math.min(sw / fit[0], sh / fit[1]);
   const w = Math.max(1, target.width * scale), h = Math.max(1, target.height * scale);
+  // Centered when it fits; otherwise from the margin, so the stage scrolls over the whole strip.
+  const place = (size: number, room: number) => (size > room - margin * 2 ? margin : (room - size) / 2);
   Object.assign(box.style, {
-    width: `${w}px`, height: `${h}px`, left: `${(stage.clientWidth - w) / 2}px`, top: `${(stage.clientHeight - h) / 2}px`,
+    width: `${w}px`, height: `${h}px`, left: `${place(w, stage.clientWidth)}px`, top: `${place(h, stage.clientHeight)}px`,
   });
   const frame = $('crop-frame');
   const fraction = mode === 'crop' && session ? cropFraction(target.width, target.height, session.transform) : null;
@@ -265,6 +278,9 @@ function syncControls(): void {
   for (const id of ['apply-all', 'export-all', 'export']) $(id).hidden = demo || mode === 'crop' || collage;
   $('export-collage').hidden = !collage;
   $<HTMLButtonElement>('export-collage').disabled = busy || !collageUi.ready();
+  $('export-collage').textContent = collage && collageUi.isScroll() ? 'Export scroll' : 'Export collage';
+  $('export-slides').hidden = !collage || !collageUi.isScroll();
+  $<HTMLButtonElement>('export-slides').disabled = busy || !collageUi.ready();
   $<HTMLButtonElement>('apply-all').disabled = !cmd.applyToAll;
   $<HTMLButtonElement>('export-all').disabled = !cmd.export || (s?.photos.length ?? 0) < 2;
   $<HTMLButtonElement>('export').disabled = !cmd.export;

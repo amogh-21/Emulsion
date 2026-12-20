@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  DEFAULT_COLLAGE, FORMATS, LAYOUTS, STYLES, cellRects, fitSlots, getFormat, getStyle, pan, photoRect, spiralBand,
-  spiralBinding,
+  DEFAULT_COLLAGE, FORMATS, LAYOUTS, STYLES, canvasSize, cellRects, fitSlots, frameSize, getFormat, getStyle, pan,
+  photoRect, previewSize, slideFileName, spiralBand, spiralBinding,
 } from '../src/collage-model';
 
 const expected = JSON.parse(readFileSync(join(__dirname, 'collage-expected.json'), 'utf8'));
@@ -53,5 +53,61 @@ describe('collage sets', () => {
     expect(band.height).toBe(Math.ceil(0.17 * 1080));
     expect(band.alpha.reduce((m, v) => Math.max(m, v), 0)).toBeCloseTo(1);
     expect(band.holes.reduce((m, v) => Math.max(m, v), 0)).toBeGreaterThan(0.5);
+  });
+});
+
+describe('scrolls', () => {
+  const scroll = (layout: string, frames: number, style = 'clean', format = 'portrait') =>
+    ({ ...DEFAULT_COLLAGE, layout, frames, style, format });
+
+  it('repeats the format along the axis, one frame per photo', () => {
+    expect(canvasSize(scroll('scroll-horizontal', 5))).toEqual([5400, 1350]);
+    expect(canvasSize(scroll('scroll-vertical', 3))).toEqual([1080, 4050]);
+    expect(previewSize(scroll('scroll-horizontal', 4))).toEqual([2880, 900]);
+    expect(frameSize(scroll('scroll-vertical', 3), [1080, 4050])).toEqual([1080, 1350]);
+    expect(canvasSize(scroll('grid-4', 7))).toEqual([1080, 1350]);
+  });
+
+  it('keeps 2 to 10 frames', () => {
+    expect(canvasSize(scroll('scroll-horizontal', 14))[0]).toBe(10800);
+    expect(canvasSize(scroll('scroll-horizontal', 1))[0]).toBe(2160);
+  });
+
+  it('lays out every frame like Single, so slides cut at frame edges match', () => {
+    for (const style of STYLES.map((s) => s.id)) {
+      for (const [layout, axis] of [['scroll-horizontal', 0], ['scroll-vertical', 1]] as const) {
+        const c = scroll(layout, 4, style);
+        const size = canvasSize(c), frame = getFormat(c.format).size;
+        const single = cellRects({ ...c, layout: 'single' }, frame)[0];
+        const rects = cellRects(c, size);
+        expect(rects).toHaveLength(4);
+        rects.forEach((r, i) => {
+          const shifted = single.map((v, k) => (k % 2 === axis ? v + i * frame[axis] : v));
+          if (style === 'film' && axis === 0) {
+            // Sprockets run along the top and bottom, so the deep margin moves there.
+            expect(r[1]).toBeGreaterThan(r[0] - i * frame[0]);
+          } else {
+            expect(r, `${style} ${layout} frame ${i}`).toEqual(shifted);
+          }
+          expect(r[axis] >= i * frame[axis] && r[axis + 2] <= (i + 1) * frame[axis]).toBe(true);
+        });
+      }
+    }
+  });
+
+  it('fills each frame with a photo, repeating when there are fewer photos', () => {
+    expect(fitSlots(scroll('scroll-vertical', 6), 10).slots).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(fitSlots(scroll('scroll-vertical', 4), 2).slots).toEqual([0, 1, 0, 1]);
+  });
+
+  it('binds a notebook scroll along a seam between frames', () => {
+    const c = scroll('scroll-horizontal', 4, 'notebook');
+    const b = spiralBinding(c, canvasSize(c));
+    expect(b.vertical).toBe(true);
+    expect(Math.abs(b.position - 2160)).toBeLessThan(20);
+  });
+
+  it('names slides in order', () => {
+    expect(slideFileName('emulsion_scroll_post_2026-12-19_10-00.jpg', 2)).toBe('emulsion_scroll_post_2026-12-19_10-00_03.jpg');
   });
 });

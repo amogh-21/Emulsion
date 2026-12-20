@@ -74,8 +74,24 @@ export const STYLES: Style[] = [
   { id: 'notebook', name: 'Notebook', background: [240, 236, 228], gap: 0.004, margin: [0.03, 0.03], spiral: true },
 ];
 
+/**
+ * Scrolls stitch 2–10 photos into one long strip, one format-sized frame per photo, for a carousel that swipes
+ * (horizontal) or a feed that scrolls (vertical). Each frame is laid out like Single, so cutting the strip at the
+ * frame edges gives slides that all look alike.
+ */
+export interface Scroll { id: string; name: string; title: string; axis: 'horizontal' | 'vertical' }
+export const SCROLLS: Scroll[] = [
+  { id: 'scroll-horizontal', name: 'Scroll ↔', title: 'Horizontal scroll', axis: 'horizontal' },
+  { id: 'scroll-vertical', name: 'Scroll ↓', title: 'Vertical scroll', axis: 'vertical' },
+];
+export const MIN_FRAMES = 2;
+export const MAX_FRAMES = 10;
+export const clampFrames = (n: number) => Math.min(MAX_FRAMES, Math.max(MIN_FRAMES, Math.round(n) || MIN_FRAMES));
+
 export const getFormat = (id: string) => FORMATS.find((f) => f.id === id)!;
 export const getLayout = (id: string) => LAYOUTS.find((l) => l.id === id)!;
+export const getScroll = (id: string) => SCROLLS.find((s) => s.id === id) ?? null;
+export const layoutName = (c: Collage) => getScroll(c.layout)?.title ?? getLayout(c.layout).name;
 export const getStyle = (id: string) => STYLES.find((s) => s.id === id)!;
 
 /** Where a photo sits in its cell: the visible window's position (0–1 on each axis) and zoom. */
@@ -98,18 +114,52 @@ export interface Collage {
   layout: string;
   style: string;
   spacing: number; // scales the style's gap and margins
+  frames: number; // photos in a scroll layout
   slots: number[]; // photo index for each cell
   framing: Framing[]; // one per cell
   captions: Caption[]; // drawn in order, so later captions sit on top
 }
 
 export const DEFAULT_COLLAGE: Collage = {
-  format: 'portrait', layout: 'grid-4', style: 'clean', spacing: 1, slots: [], framing: [], captions: [],
+  format: 'portrait', layout: 'grid-4', style: 'clean', spacing: 1, frames: 4, slots: [], framing: [], captions: [],
 };
+
+/** How many frames the canvas is made of along a scroll's axis: 1 for other layouts. */
+export const frameCount = (c: Collage) => (getScroll(c.layout) ? clampFrames(c.frames) : 1);
+
+/** Cells on the unit square of the whole canvas. */
+export function unitCells(c: Collage): Cell[] {
+  const scroll = getScroll(c.layout);
+  if (!scroll) return getLayout(c.layout).cells;
+  const n = frameCount(c);
+  return scroll.axis === 'horizontal' ? grid(n, 1) : grid(1, n);
+}
+
+export const cellCount = (c: Collage) => unitCells(c).length;
+
+/** The export canvas: the format's size, repeated along a scroll's axis. */
+export function canvasSize(c: Collage): [number, number] {
+  return stretch(c, getFormat(c.format).size);
+}
+
+/** One frame's size, repeated along a scroll's axis. */
+function stretch(c: Collage, [w, h]: [number, number]): [number, number] {
+  const axis = getScroll(c.layout)?.axis, n = frameCount(c);
+  return axis === 'horizontal' ? [w * n, h] : axis === 'vertical' ? [w, h * n] : [w, h];
+}
+
+/** The size of one frame of a canvas of this size. */
+export function frameSize(c: Collage, [w, h]: [number, number]): [number, number] {
+  const axis = getScroll(c.layout)?.axis, n = frameCount(c);
+  return axis === 'horizontal' ? [w / n, h] : axis === 'vertical' ? [w, h / n] : [w, h];
+}
+
+/** Film sprockets run along a horizontal scroll's top and bottom edges instead of its sides. */
+export const sprocketsAlongX = (c: Collage) => !!getStyle(c.style).sprockets && getScroll(c.layout)?.axis === 'horizontal';
 
 /** Give every cell a valid photo and framing, keeping existing choices and preferring photos not used yet. */
 export function fitSlots(collage: Collage, photoCount: number): Collage {
-  const count = getLayout(collage.layout).cells.length;
+  const count = cellCount(collage);
   const slots: (number | null)[] = collage.slots.slice(0, count).map((s) => (s < photoCount ? s : null));
   while (slots.length < count) slots.push(null);
   const framing = slots.map((s, i) => (s !== null && collage.framing[i]) || DEFAULT_FRAMING);
@@ -139,16 +189,30 @@ export const zoomed = (f: Framing, zoom: number): Framing =>
 
 export function previewSize(collage: Collage): [number, number] {
   const [w, h] = getFormat(collage.format).size;
-  return [PREVIEW_WIDTH, Math.round((h * PREVIEW_WIDTH) / w)];
+  return stretch(collage, [PREVIEW_WIDTH, Math.round((h * PREVIEW_WIDTH) / w)]);
 }
 
 /** Each cell's rect in pixels; for framed styles this includes the frame. */
-export function cellRects(collage: Collage, [width, height]: [number, number]): Rect[] {
+export function cellRects(collage: Collage, size: [number, number]): Rect[] {
+  const scroll = getScroll(collage.layout);
+  if (!scroll) return layoutRects(collage, size, false);
+  // Every frame is a Single collage of its own, so each slide cut from the strip looks the same.
+  const [fw, fh] = frameSize(collage, size);
+  const [l, t, r, b] = layoutRects({ ...collage, layout: 'single' }, [fw, fh], sprocketsAlongX(collage))[0];
+  return [...Array(frameCount(collage)).keys()].map((i): Rect => {
+    const [dx, dy] = scroll.axis === 'horizontal' ? [pyRound(i * fw), 0] : [0, pyRound(i * fh)];
+    return [l + dx, t + dy, r + dx, b + dy];
+  });
+}
+
+/** Cell rects of a grid layout; swapped puts the sprocket margin on the top and bottom. */
+function layoutRects(collage: Collage, [width, height]: [number, number], swapped: boolean): Rect[] {
   const style = getStyle(collage.style);
   const gap = (style.gap * collage.spacing * width) / 2;
   // Sprockets need their margin whatever the spacing.
-  const mx = style.margin[0] * width * (style.sprockets ? 1 : collage.spacing);
-  const my = style.margin[1] * width * collage.spacing;
+  let mx = style.margin[0] * width * (style.sprockets ? 1 : collage.spacing);
+  let my = style.margin[1] * width * collage.spacing;
+  if (swapped) [mx, my] = [my, style.margin[0] * width];
   const iw = width - 2 * mx, ih = height - 2 * my;
   return getLayout(collage.layout).cells.map(([x, y, w, h]) => [
     pyRound(mx + x * iw + (x > EPS ? gap : 0)),
@@ -171,7 +235,7 @@ export interface Binding { vertical: boolean; position: number; start: number; e
 
 /** The full-length seam nearest the middle, horizontal first; a single photo is bound along its top edge. */
 export function spiralBinding(collage: Collage, size: [number, number]): Binding {
-  const cells = getLayout(collage.layout).cells;
+  const cells = unitCells(collage);
   const rects = cellRects(collage, size);
   for (const vertical of [false, true]) {
     const [axis, other] = vertical ? [0, 1] : [1, 0];
@@ -194,7 +258,10 @@ export function spiralBinding(collage: Collage, size: [number, number]): Binding
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 export const collageFileName = (c: Collage, d: Date) =>
-  `emulsion_collage_${c.format}_${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}-${pad2(d.getMinutes())}.jpg`;
+  `emulsion_${getScroll(c.layout) ? 'scroll' : 'collage'}_${c.format}_${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}-${pad2(d.getMinutes())}.jpg`;
+
+/** Each frame of a scroll as a slide for a carousel: name_01.jpg, name_02.jpg, … */
+export const slideFileName = (name: string, index: number) => name.replace(/\.jpg$/, `_${pad2(index + 1)}.jpg`);
 
 // -- spiral binding pixels ------------------------------------------------------------------
 

@@ -1,8 +1,8 @@
 /** Collage rendering on canvas (port of collage.py's rendering half). Browser only. */
 
 import {
-  cellRects, cropFraction, drawSpiral, fitSlots, getFormat, getLayout, getStyle, photoRect, spiralBinding,
-  type Caption, type Collage, type Framing, type Rect,
+  canvasSize, cellCount, cellRects, cropFraction, drawSpiral, fitSlots, frameSize, getStyle, photoRect,
+  spiralBinding, sprocketsAlongX, type Caption, type Collage, type Framing, type Rect,
 } from './collage-model';
 import { processingProfile } from './presets';
 import { processor } from './processor';
@@ -37,16 +37,19 @@ function drawFrames(g: CanvasRenderingContext2D, rects: Rect[], width: number): 
   for (const [l, t, r, b] of rects) g.fillRect(l, t, r - l, b - t);
 }
 
-function drawSprockets(g: CanvasRenderingContext2D, width: number, height: number, margin: number): void {
+/** Perforations in both side margins, or along the top and bottom margins when alongX. */
+function drawSprockets(g: CanvasRenderingContext2D, width: number, height: number, margin: number, alongX = false): void {
+  const [length, across] = alongX ? [width, height] : [height, width];
   const holeW = margin * 0.42, holeH = holeW * 0.7, step = holeH * 2.1;
-  const count = Math.floor(height / step);
-  const start = (height - count * step) / 2 + (step - holeH) / 2;
+  const count = Math.floor(length / step);
+  const start = (length - count * step) / 2 + (step - holeH) / 2;
   g.fillStyle = 'rgb(236,232,222)';
   for (let i = 0; i < count; i++) {
-    const y = start + i * step;
-    for (const center of [margin / 2, width - margin / 2]) {
+    const at = start + i * step;
+    for (const center of [margin / 2, across - margin / 2]) {
       g.beginPath();
-      g.roundRect(center - holeW / 2, y, holeW, holeH, holeH * 0.25);
+      if (alongX) g.roundRect(at, center - holeW / 2, holeH, holeW, holeH * 0.25);
+      else g.roundRect(center - holeW / 2, at, holeW, holeH, holeH * 0.25);
       g.fill();
     }
   }
@@ -67,7 +70,7 @@ export async function renderCollage(collage: Collage, photos: Photo[], size: [nu
   const out = canvas(width, height), g = ctx2d(out);
   g.fillStyle = rgb(style.background);
   g.fillRect(0, 0, width, height);
-  if (style.sprockets) drawSprockets(g, width, height, style.margin[0] * width);
+  if (style.sprockets) drawSprockets(g, width, height, style.margin[0] * frameSize(collage, size)[0], sprocketsAlongX(collage));
   const rects = cellRects(collage, size);
   if (style.frame) drawFrames(g, rects, width);
 
@@ -107,12 +110,13 @@ export async function renderCollage(collage: Collage, photos: Photo[], size: [nu
 
 // -- captions ------------------------------------------------------------------------------
 
-const fontSpec = (c: Caption, width: number) => `${Math.max(1, Math.round(c.size * width))}px ${c.font || 'sans-serif'}`;
+/** Captions are sized against unit: the width of one frame, which is the whole canvas except in scrolls. */
+const fontSpec = (c: Caption, unit: number) => `${Math.max(1, Math.round(c.size * unit))}px ${c.font || 'sans-serif'}`;
 
 /** The caption's ink bounds [left, top, right, bottom] in pixels at size, centered on (x, y). */
-export function captionBounds(c: Caption, [width, height]: [number, number]): Rect {
+export function captionBounds(c: Caption, [width, height]: [number, number], unit = width): Rect {
   const g = ctx2d(canvas(1, 1));
-  g.font = fontSpec(c, width);
+  g.font = fontSpec(c, unit);
   const m = g.measureText(c.text || ' ');
   const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
   const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
@@ -120,10 +124,10 @@ export function captionBounds(c: Caption, [width, height]: [number, number]): Re
   return [cx - inkW / 2, cy - inkH / 2, cx + inkW / 2, cy + inkH / 2];
 }
 
-export function drawCaptions(target: HTMLCanvasElement, captions: Caption[]): void {
+export function drawCaptions(target: HTMLCanvasElement, captions: Caption[], unit = target.width): void {
   const g = ctx2d(target), { width, height } = target;
   for (const c of captions) {
-    g.font = fontSpec(c, width);
+    g.font = fontSpec(c, unit);
     g.fillStyle = rgb(c.color);
     g.textBaseline = 'alphabetic';
     g.textAlign = 'left';
@@ -173,7 +177,8 @@ export const defaultCaptionFont = () => captionFonts()[0].value;
 
 /** A schematic of the collage in its style's colors, centered in a square icon. */
 export function layoutIcon(collage: Collage, iconSize: number): HTMLCanvasElement {
-  const [fw, fh] = getFormat(collage.format).size;
+  collage = { ...collage, frames: 3 }; // a scroll's icon shows three frames, whatever the count
+  const [fw, fh] = canvasSize(collage);
   const scale = iconSize / Math.max(fw, fh);
   const size: [number, number] = [Math.round(fw * scale), Math.round(fh * scale)];
   const style = getStyle(collage.style);
@@ -204,4 +209,4 @@ export function layoutIcon(collage: Collage, iconSize: number): HTMLCanvasElemen
   return out;
 }
 
-export const layoutCount = (id: string) => getLayout(id).cells.length;
+export const layoutCount = (c: Collage) => cellCount(c);

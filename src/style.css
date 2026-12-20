@@ -161,6 +161,10 @@ select:disabled, #caption-text:disabled { opacity: 0.4; }
 .picker-grid .film canvas { width: 68px; height: 68px; }
 .picker p { margin: 6px 0 4px; }
 .photo.collage-mode canvas { border-radius: 0; }
+/* A collage scroll is wider or taller than the stage: the stage scrolls, and touch drags scroll along the strip. */
+.stage.scrolling { overflow: auto; scrollbar-width: thin; }
+.stage.scrolling[data-axis='horizontal'] { touch-action: pan-x; }
+.stage.scrolling[data-axis='vertical'] { touch-action: pan-y; }
 
 /* -- adjustments (Films sidebar and Advanced Manual) ----------------------------------------- */
 .workspace { flex: 1; min-height: 0; display: flex; }

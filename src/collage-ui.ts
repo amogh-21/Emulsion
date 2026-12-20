@@ -1,14 +1,15 @@
 /** Collage mode: panel controls, stage interaction, preview and export (port of the collage parts of main_window.py). */
 
 import {
-  DEFAULT_COLLAGE, DEFAULT_FRAMING, FORMATS, LAYOUTS, STYLES, cellRects, collageFileName, fitSlots, getFormat,
-  getLayout, getStyle, isDefaultFraming, pan, photoRect, previewSize, zoomed, type Caption, type Collage, type Framing,
-  type Rect,
+  DEFAULT_COLLAGE, DEFAULT_FRAMING, FORMATS, LAYOUTS, MAX_FRAMES, MIN_FRAMES, SCROLLS, STYLES, canvasSize,
+  cellRects, clampFrames, collageFileName, fitSlots, frameCount, frameSize, getFormat, getScroll, getStyle,
+  isDefaultFraming, layoutName, pan, photoRect, previewSize, slideFileName, zoomed, type Caption, type Collage,
+  type Framing, type Rect,
 } from './collage-model';
 import {
   captionBounds, captionFonts, defaultCaptionFont, drawCaptions, layoutIcon, renderCollage, type SourceOf,
 } from './collage-render';
-import { canvasToJpeg, download, withExif } from './exporter';
+import { canvasToJpeg, createZip, download, withExif } from './exporter';
 import { decode } from './media';
 import { processingProfile } from './presets';
 import { processor } from './processor';
@@ -61,9 +62,16 @@ function key(): string {
 export const ready = () => result?.key === key() && !error;
 
 export function label(): string {
-  const f = getFormat(collage.format);
-  return `${f.name} ${f.size[0]}×${f.size[1]} · ${getLayout(collage.layout).name} · ${getStyle(collage.style).name}`;
+  const f = getFormat(collage.format), frames = getScroll(collage.layout) ? ` ×${frameCount(collage)}` : '';
+  return `${f.name} ${f.size[0]}×${f.size[1]}${frames} · ${layoutName(collage)} · ${getStyle(collage.style).name}`;
 }
+
+/** The axis the collage scrolls along, for laying out the stage; null unless it's a scroll. */
+export const scrollAxis = () => (host.active() ? getScroll(collage.layout)?.axis ?? null : null);
+export const frames = () => frameCount(collage);
+
+/** Captions are sized against one frame's width. */
+const captionUnit = (size: [number, number]) => frameSize(collage, size)[0];
 
 // ==========================================================================================
 // Preview
@@ -99,7 +107,7 @@ export function draw(): void {
   if (target.width !== width || target.height !== height) { target.width = width; target.height = height; }
   const g = ctx2d(target);
   g.drawImage(result.canvas, 0, 0);
-  drawCaptions(target, collage.captions);
+  drawCaptions(target, collage.captions, captionUnit([width, height]));
   const scale = displayScale();
   if (hoverCell !== null && !drag && hoverCell < collage.slots.length) {
     const [l, t, r, b] = previewPhotoRects()[hoverCell];
@@ -109,7 +117,7 @@ export function draw(): void {
   }
   collage.captions.forEach((c, i) => {
     const pad = HIT_PAD * scale;
-    const [l, t, r, b] = captionBounds(c, [width, height]);
+    const [l, t, r, b] = captionBounds(c, [width, height], captionUnit([width, height]));
     const box: Rect = [l - pad, t - pad, r + pad, b + pad];
     g.save();
     g.beginPath(); g.roundRect(box[0], box[1], box[2] - box[0], box[3] - box[1], 4 * scale);
@@ -146,7 +154,7 @@ function cellAt([x, y]: [number, number]): number | null {
 function captionAt([x, y]: [number, number]): number | null {
   const size = previewSize(collage), pad = HIT_PAD * displayScale();
   for (let i = collage.captions.length - 1; i >= 0; i--) {
-    const [l, t, r, b] = captionBounds(collage.captions[i], size);
+    const [l, t, r, b] = captionBounds(collage.captions[i], size, captionUnit(size));
     if (x >= l - pad && x <= r + pad && y >= t - pad && y <= b + pad) return i;
   }
   return null;
@@ -158,6 +166,10 @@ function captionAt([x, y]: [number, number]): number | null {
 
 function change(update: Partial<Collage>): void {
   if (!host.active() || host.busy()) return;
+  // A new scroll starts with one frame per photo.
+  if (update.layout && getScroll(update.layout) && !getScroll(collage.layout) && update.frames === undefined) {
+    update = { ...update, frames: clampFrames(photos().length) };
+  }
   collage = fitSlots({ ...collage, ...update }, photos().length);
   sync();
 }
@@ -202,10 +214,24 @@ function selectCaption(index: number | null): void {
   else sync();
 }
 
+/** The middle of the part of the collage in view, as fractions of the canvas: a scroll may be partly scrolled away. */
+function visibleCenter(): [number, number] {
+  const view = $('stage').getBoundingClientRect(), box = $('photo').getBoundingClientRect();
+  if (!box.width || !box.height) return [0.5, 0.5];
+  const middle = (a0: number, a1: number, b0: number, b1: number) => (Math.max(a0, b0) + Math.min(a1, b1)) / 2;
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  return [clamp((middle(view.left, view.right, box.left, box.right) - box.left) / box.width),
+    clamp((middle(view.top, view.bottom, box.top, box.bottom) - box.top) / box.height)];
+}
+
 function addCaption(): void {
   const n = collage.captions.length;
+  const [x, y] = visibleCenter();
+  const frameHeight = 1 / (getScroll(collage.layout)?.axis === 'vertical' ? frameCount(collage) : 1);
   // Stagger new captions so they don't land exactly on top of each other.
-  const caption: Caption = { text: 'Add text', x: 0.5, y: 0.5 + (n % 5) * 0.08, font: defaultCaptionFont(), size: 0.06, color: [255, 255, 255] };
+  const caption: Caption = {
+    text: 'Add text', x, y: Math.min(1, y + (n % 5) * 0.08 * frameHeight), font: defaultCaptionFont(), size: 0.06, color: [255, 255, 255],
+  };
   selected = null;
   change({ captions: [...withoutBlank(null), caption] });
   selectCaption(collage.captions.length - 1);
@@ -250,13 +276,19 @@ function buildPanel(): void {
   segments('collage-styles', STYLES, (style) => change({ style }));
   $('collage-spacing').addEventListener('input', (e) => change({ spacing: +(e.target as HTMLInputElement).value }));
   $('collage-shuffle').addEventListener('click', shuffle);
+  const framesInput = $<HTMLInputElement>('collage-frames');
+  Object.assign(framesInput, { min: String(MIN_FRAMES), max: String(MAX_FRAMES) });
+  framesInput.addEventListener('input', () => change({ frames: clampFrames(+framesInput.value) }));
 
-  $('collage-layouts').replaceChildren(...LAYOUTS.map((layout) => {
+  const tiles = [
+    ...LAYOUTS.map((l) => ({ id: l.id, name: l.name, title: `${l.name} · ${l.cells.length} photo${l.cells.length > 1 ? 's' : ''}` })),
+    ...SCROLLS.map((s) => ({ id: s.id, name: s.name, title: `${s.title} · ${MIN_FRAMES}–${MAX_FRAMES} photos stitched into one strip` })),
+  ];
+  $('collage-layouts').replaceChildren(...tiles.map((layout) => {
     const b = document.createElement('button');
     b.className = 'film layout';
     b.dataset.value = layout.id;
-    const count = layout.cells.length;
-    b.title = `${layout.name} · ${count} photo${count > 1 ? 's' : ''}`;
+    b.title = layout.title;
     b.append(canvas(ICON_SIZE, ICON_SIZE), Object.assign(document.createElement('span'), { textContent: layout.name }));
     b.addEventListener('click', () => change({ layout: layout.id }));
     return b;
@@ -313,6 +345,13 @@ export function sync(): void {
   $<HTMLInputElement>('collage-spacing').value = String(collage.spacing);
   $('collage-spacing-value').textContent = `${Math.round(collage.spacing * 100)}%`;
   $<HTMLButtonElement>('collage-shuffle').disabled = disabled || new Set(collage.slots).size < 2;
+  const scroll = getScroll(collage.layout);
+  $('collage-frames-field').hidden = !scroll;
+  $<HTMLInputElement>('collage-frames').value = String(frameCount(collage));
+  $('collage-frames-value').textContent = String(frameCount(collage));
+  $('picker-hint').textContent = scroll
+    ? 'Drag a photo to move it, pinch or ⌘/Ctrl+scroll to zoom'
+    : 'Drag a photo to move it, scroll to zoom';
 
   const k = `${collage.format}|${collage.style}|${collage.spacing}`;
   if (k !== iconKey) {
@@ -444,7 +483,7 @@ function pointerMove(e: PointerEvent): void {
   // Pan in fractions of the cell, against the cell's size at export resolution.
   const s = 1 / displayScale();
   const [l, t, r, b] = previewPhotoRects()[drag.cell];
-  const exportRect = photoRect(cellRects(collage, getFormat(collage.format).size)[drag.cell], getStyle(collage.style));
+  const exportRect = photoRect(cellRects(collage, canvasSize(collage))[drag.cell], getStyle(collage.style));
   const src = host.geometry(photos()[collage.slots[drag.cell]]);
   setFraming(drag.cell, pan(drag.framing, dxPx / ((r - l) * s), dyPx / ((b - t) * s), [src.width, src.height],
     [exportRect[2] - exportRect[0], exportRect[3] - exportRect[1]]));
@@ -461,6 +500,15 @@ function pointerUp(e: PointerEvent): void {
 
 function wheel(e: WheelEvent): void {
   if (!host.active() || host.busy()) return;
+  const scroll = getScroll(collage.layout);
+  if (scroll && !e.ctrlKey && !e.metaKey) {
+    // In a scroll the wheel moves along the strip; a pinch (ctrlKey) or ⌘/Ctrl+wheel zooms the photo instead.
+    if (scroll.axis === 'horizontal' && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      $('stage').scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? $('stage').clientWidth : 1);
+    }
+    return;
+  }
   const point = toPreview(e);
   const cell = captionAt(point) !== null ? null : cellAt(point);
   if (cell === null) return;
@@ -500,10 +548,12 @@ export function init(h: Host): void {
     if (caption !== null) { selectCaption(caption); focusCaptionText(); }
   });
   $('stage').addEventListener('wheel', wheel, { passive: false });
+  $('stage').addEventListener('scroll', () => { if (host.active()) closePicker(); });
   document.addEventListener('pointerdown', (e) => {
     if (!$('picker').hidden && !$('picker').contains(e.target as Node) && !$('photo').contains(e.target as Node)) closePicker();
   });
   $('export-collage').addEventListener('click', () => void exportCollage());
+  $('export-slides').addEventListener('click', () => void exportCollage(true));
 }
 
 export function enter(): void {
@@ -520,12 +570,19 @@ export function leave(): void {
   $('photo').style.cursor = '';
 }
 
-/** Render at the format's Instagram size from full-resolution sources. */
-export async function exportCollage(): Promise<void> {
+/** Whether the collage is a scroll, which can also export as slides. */
+export const isScroll = () => !!getScroll(collage.layout);
+
+/**
+ * Render at the format's Instagram size from full-resolution sources. With slides, a scroll is cut into one JPEG per
+ * frame, in a ZIP, to post as a carousel that swipes across the strip.
+ */
+export async function exportCollage(slides = false): Promise<void> {
   if (!host.active() || host.busy() || !ready()) return;
   const snapshot = fitSlots(collage, photos().length), list = [...photos()];
+  slides &&= !!getScroll(snapshot.layout);
   host.setBusy(true);
-  host.progress('Exporting collage…', label());
+  host.progress(getScroll(snapshot.layout) ? `Exporting scroll${slides ? ' slides' : ''}…` : 'Exporting collage…', label());
   try {
     const sources = new Map<string, Promise<HTMLCanvasElement>>();
     const fullResolution: SourceOf = (photo) => {
@@ -538,12 +595,26 @@ export async function exportCollage(): Promise<void> {
       }
       return source;
     };
-    const image = (await renderCollage(snapshot, list, getFormat(snapshot.format).size, fullResolution))!;
-    drawCaptions(image, snapshot.captions);
-    const comment = JSON.stringify({ app: 'Emulsion', recipe: 'Collage', id: 'collage',
-      settings: { format: snapshot.format, layout: snapshot.layout, style: snapshot.style } });
-    const blob = await withExif(await canvasToJpeg(image), 'Emulsion', 'Collage', comment);
-    download(blob, collageFileName(snapshot, new Date()));
+    const size = canvasSize(snapshot);
+    const image = (await renderCollage(snapshot, list, size, fullResolution))!;
+    drawCaptions(image, snapshot.captions, frameSize(snapshot, size)[0]);
+    const settings = { format: snapshot.format, layout: snapshot.layout, style: snapshot.style,
+      ...(getScroll(snapshot.layout) ? { frames: frameCount(snapshot) } : {}) };
+    const comment = JSON.stringify({ app: 'Emulsion', recipe: 'Collage', id: 'collage', settings });
+    const jpeg = async (c: HTMLCanvasElement) => withExif(await canvasToJpeg(c), 'Emulsion', 'Collage', comment);
+    const now = new Date(), name = collageFileName(snapshot, now);
+    if (!slides) {
+      download(await jpeg(image), name);
+    } else {
+      const [fw, fh] = getFormat(snapshot.format).size, horizontal = getScroll(snapshot.layout)!.axis === 'horizontal';
+      const files = [];
+      for (let i = 0; i < frameCount(snapshot); i++) {
+        const slide = canvas(fw, fh);
+        ctx2d(slide).drawImage(image, horizontal ? -i * fw : 0, horizontal ? 0 : -i * fh);
+        files.push({ name: slideFileName(name, i), data: await jpeg(slide) });
+      }
+      download(await createZip(files, now), name.replace(/\.jpg$/, '_slides.zip'));
+    }
   } catch (e) {
     host.banner(`Collage export failed: ${(e as Error).message}`);
   } finally {

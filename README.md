@@ -57,6 +57,10 @@ The site is a folder of static files with relative paths, so any static host wor
   - 7 styles: Clean, Seamless, Rounded, Instant, Film, Midnight, and Notebook with spiral rings.
   - Spacing and shuffle. Drag to pan a photo, scroll to zoom, and click a cell to pick its photo.
   - Draggable text captions with font, size and color.
+  - **Scrolls:** stitch 2–10 photos side by side (Scroll ↔) or top to bottom (Scroll ↓), one format-sized frame per
+    photo, with any style. The stage scrolls along the strip; pinch or ⌘/Ctrl+scroll zooms a photo. **Export scroll**
+    saves one long JPEG; **Export slides** saves a ZIP with one JPEG per frame, to post as a carousel that swipes
+    across the strip.
 - Apply to all, drag-and-drop loading, and keyboard shortcuts (press **?** in the app). Up to 20 photos at a time,
   each up to 25 MB and 64 megapixels.
 
